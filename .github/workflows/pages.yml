@@ -5,12 +5,13 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: Standard GitHub-hosted runner
+        description: Deployment runner
         type: choice
         options:
           - ubuntu-latest
           - ubuntu-22.04
           - macos-15
+          - isolated
         default: ubuntu-latest
 permissions:
   contents: read
@@ -22,8 +23,8 @@ concurrency:
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main' && github.repository == 'Ockmere/ockmere.github.io'
-    runs-on: ${{ inputs.runner == 'macos-15' && 'macos-15' || inputs.runner == 'ubuntu-22.04' && 'ubuntu-22.04' || 'ubuntu-latest' }}
-    timeout-minutes: 10
+    runs-on: ${{ inputs.runner == 'isolated' && format('pages-{0}-{1}', github.run_id, github.run_attempt) || inputs.runner == 'macos-15' && 'macos-15' || inputs.runner == 'ubuntu-22.04' && 'ubuntu-22.04' || 'ubuntu-latest' }}
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
