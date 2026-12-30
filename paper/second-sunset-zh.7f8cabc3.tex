@@ -1,0 +1,281 @@
+% Compile with XeLaTeX or Tectonic.
+\documentclass[a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,graphicx,tikz}
+\usepackage{array,booktabs,longtable}
+\usepackage{enumitem}
+\setlistdepth{40}
+\newlist{points}{itemize}{40}\setlist[points]{label=\textbullet,leftmargin=1.5em}
+\newlist{steps}{enumerate}{40}\setlist[steps]{label=\arabic*.,leftmargin=2em}
+\newlist{cited}{itemize}{40}\setlist[cited]{label={},leftmargin=1.5em,rightmargin=1.5em}
+\usepackage{float}
+\newsavebox{\ockmerebox}
+\newcommand{\ockmerefit}[1]{\sbox{\ockmerebox}{#1}\ifdim\wd\ockmerebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\ockmerebox}}\else\usebox{\ockmerebox}\fi}
+\setcounter{secnumdepth}{-2}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\emergencystretch=3em
+\begin{document}
+\hypertarget{h0}{}\title{\texorpdfstring{第二次日落}{第二次日落}}\author{}\date{}\maketitle
+
+选一个晴朗的傍晚，寻一片朝西的海滩，带上一条毛巾。
+
+伏在沙上，让眼睛贴近海面，看太阳沉下去。最后一线光刚刚消失，立刻起身：它又回来了。你会看见它再落一次，前后不过十秒。
+
+站得越高，得到的越多。眼睛高出海面 $h = 1.7$ 米时，第二次日落比第一次晚 $t(h) = 10.05$ 秒。把高度拉到上海之巅，或是崂山之巅看看。
+
+\hypertarget{h4}{}\section{\texorpdfstring{海天之际沉了下去}{海天之际沉了下去}}
+
+地球是一个球，半径约为 $R = 6371000$ 米，海面因此渐远渐弯。人往高处走，望得见的那条边便移向更远，同时沉到水平线以下。沉下去的角度，一个直角三角形就能说清：
+\begin{equation*}
+  \delta(h) = \arccos \frac{R}{R + h}
+\end{equation*}
+
+图中的眼睛高得离谱，$s = 0.8$。若照真实的比例来画，什么也看不出。
+
+\begin{figure}[H]
+\centering
+\ockmerefit{%
+\begin{tikzpicture}[x=0.56pt,y=0.56pt]
+  \definecolor{ockmerered}{HTML}{9C0802}
+  \draw[draw=black,draw opacity=0.55,line width=0.45pt,line join=round] (516.2,29.5)--(516.2,35.8)--(515.9,42.0)--(515.5,48.2)--(514.8,54.4)--(514.1,60.6)--(513.1,66.8)--(512.0,72.9)--
+    (510.7,79.0)--(509.2,85.1)--(507.5,91.1)--(505.7,97.1)--(503.7,103.0)--(501.6,108.9)--(499.3,114.7)--(496.8,120.4)--
+    (494.1,126.0)--(491.4,131.6)--(488.4,137.1)--(485.3,142.5)--(482.0,147.8)--(478.6,153.1)--(475.1,158.2)--(471.4,163.2)--
+    (467.6,168.2)--(463.6,173.0)--(459.5,177.7)--(455.3,182.2)--(450.9,186.7)--(446.4,191.0)--(441.8,195.2)--(437.1,199.3)--
+    (432.2,203.3)--(427.3,207.1)--(422.3,210.7)--(417.1,214.2)--(411.9,217.6)--(406.5,220.8)--(401.1,223.9)--(395.6,226.8)--
+    (390.0,229.6)--(384.3,232.2)--(378.6,234.6)--(372.8,236.9)--(366.9,239.0)--(361.0,241.0)--(355.0,242.7)--(349.0,244.3)--
+    (342.9,245.8)--(336.8,247.0)--(330.7,248.1)--(324.5,249.1)--(318.3,249.8)--(312.1,250.4)--(305.9,250.8)--(299.7,251.0)--
+    (293.4,251.0)--(287.2,250.9)--(281.0,250.6)--(274.8,250.1)--(268.6,249.4)--(262.4,248.6)--(256.2,247.6)--(250.1,246.4)--
+    (244.0,245.1)--(238.0,243.6)--(232.0,241.9)--(226.0,240.0)--(220.1,238.0)--(214.3,235.8)--(208.5,233.4)--(202.8,230.9)--
+    (197.2,228.2)--(191.6,225.4)--(186.2,222.4)--(180.8,219.2)--(175.5,215.9)--(170.3,212.5)--(165.2,208.9)--(160.2,205.2)--
+    (155.3,201.3)--(150.5,197.3)--(145.9,193.2)--(141.3,188.9)--(136.9,184.5)--(132.6,180.0)--(128.4,175.3)--(124.4,170.6)--
+    (120.5,165.7)--(116.7,160.7)--(113.1,155.7)--(109.6,150.5)--(106.3,145.2)--(103.1,139.8)--(100.1,134.4)--(97.2,128.8)--
+    (94.5,123.2)--(92.0,117.5)--(89.6,111.8)--(87.3,105.9)--(85.3,100.1)--(83.4,94.1)--(81.6,88.1)--(80.1,82.1)--
+    (78.7,76.0)--(77.5,69.9)--(76.4,63.7)--(75.5,57.5)--(74.8,51.3)--(74.3,45.1)--(73.9,38.9)--(73.8,32.7)--
+    (73.8,26.4)--(73.9,20.2)--(74.3,13.9)--(74.8,7.7)--(75.5,1.5)--(75.8,-0.5);
+  \draw[draw=black,draw opacity=0.55,line width=0.45pt,line join=round] (514.2,-0.5)--(514.8,4.6)--(515.5,10.8)--(515.9,17.1)--(516.2,23.3)--(516.2,29.5);
+  \draw[draw=black,draw opacity=0.55,line width=0.45pt,line join=round,dash pattern=on 2.24pt off 1.43pt] (295.0,310.1)--(590.0,310.1);
+  \draw[draw=ockmerered,line width=0.72pt,line join=round] (295.0,310.1)--(430.8,204.4);
+  \draw[draw=black,draw opacity=0.55,line width=0.45pt,line join=round] (295.0,29.5)--(430.8,204.4);
+  \draw[draw=black,draw opacity=0.55,line width=0.45pt,line join=round] (295.0,29.5)--(295.0,310.1);
+  \draw[draw=black,line width=0.72pt,line join=round] (423.9,195.5)--(415.0,202.4)--(421.9,211.3);
+  \draw[draw=ockmerered,line width=0.72pt,line join=round] (306.8,300.9)--(307.3,301.6)--(307.8,302.2)--(308.2,303.0)--(308.6,303.7)--(308.9,304.5)--(309.2,305.2)--(309.4,306.0)--
+    (309.6,306.8)--(309.8,307.6)--(309.9,308.4)--(310.0,309.7)--(310.0,310.1);
+  \path[fill=black] (295.0,29.5) circle (3);
+  \path[fill=ockmerered] (295.0,310.1) circle (3);
+  \path[fill=black] (430.8,204.4) circle (3);
+  \node[inner sep=0,font=\footnotesize] at (282.7,43.3) {$O$};
+  \node[inner sep=0,font=\footnotesize] at (310.0,323.9) {$\text{你}$};
+  \node[inner sep=0,font=\footnotesize] at (454.2,218.2) {$\text{天际}$};
+  \node[inner sep=0,font=\footnotesize] at (442.5,322.9) {$\text{水平线}$};
+\end{tikzpicture}}
+\caption{红色的角，是天际低于水平线的角度。把眼睛往上拉。}
+\end{figure}
+
+天穹转过一周，要 $86400$ 秒。太阳追上那条沉下去的线，所需的时间是其中的一小份：
+\begin{equation*}
+  t(h) = 86400 \cdot \frac{\delta(h)}{2 \pi}
+\end{equation*}
+
+\begin{figure}[H]
+\centering
+\ockmerefit{%
+\begin{tikzpicture}[x=0.56pt,y=0.56pt]
+  \definecolor{ockmerered}{HTML}{9C0802}
+  \draw[draw=black,line width=0.90pt,line join=round] (0.0,0.0)--(0.2,4.6)--(0.5,6.5)--(0.8,8.0)--(1.0,9.3)--(1.5,11.3)--(2.0,13.1)--(2.5,14.6)--
+    (3.0,16.0)--(4.0,18.5)--(5.0,20.7)--(6.0,22.7)--(7.0,24.5)--(8.0,26.2)--(10.0,29.3)--(12.0,32.1)--
+    (14.0,34.7)--(16.0,37.0)--(18.0,39.3)--(20.0,41.4)--(22.0,43.4)--(24.0,45.4)--(26.0,47.2)--(28.0,49.0)--
+    (30.0,50.7)--(32.0,52.4)--(34.0,54.0)--(36.0,55.6)--(38.0,57.1)--(40.0,58.6)--(42.0,60.0)--(44.0,61.4)--
+    (46.0,62.8)--(48.0,64.2)--(50.0,65.5)--(52.0,66.8)--(54.0,68.1)--(56.0,69.3)--(58.0,70.5)--(60.0,71.7)--
+    (62.0,72.9)--(64.0,74.1)--(66.0,75.2)--(68.0,76.4)--(70.0,77.5)--(72.0,78.6)--(74.0,79.7)--(76.0,80.7)--
+    (78.0,81.8)--(80.0,82.8)--(82.0,83.9)--(84.0,84.9)--(86.0,85.9)--(88.0,86.9)--(90.0,87.9)--(92.0,88.8)--
+    (94.0,89.8)--(96.0,90.7)--(98.0,91.7)--(100.0,92.6)--(102.0,93.5)--(104.0,94.4)--(106.0,95.3)--(108.0,96.2)--
+    (110.0,97.1)--(112.0,98.0)--(114.0,98.9)--(116.0,99.7)--(118.0,100.6)--(120.0,101.4)--(122.0,102.3)--(124.0,103.1)--
+    (126.0,104.0)--(128.0,104.8)--(130.0,105.6)--(132.0,106.4)--(134.0,107.2)--(136.0,108.0)--(138.0,108.8)--(140.0,109.6)--
+    (142.0,110.4)--(144.0,111.1)--(146.0,111.9)--(148.0,112.7)--(150.0,113.4)--(152.0,114.2)--(154.0,114.9)--(156.0,115.7)--
+    (158.0,116.4)--(160.0,117.1)--(162.0,117.9)--(164.0,118.6)--(166.0,119.3)--(168.0,120.0)--(170.0,120.7)--(172.0,121.5)--
+    (174.0,122.2)--(176.0,122.9)--(178.0,123.6)--(180.0,124.2)--(182.0,124.9)--(184.0,125.6)--(186.0,126.3)--(188.0,127.0)--
+    (190.0,127.7)--(192.0,128.3)--(194.0,129.0)--(196.0,129.7)--(198.0,130.3)--(200.0,131.0)--(202.0,131.6)--(204.0,132.3)--
+    (206.0,132.9)--(208.0,133.6)--(210.0,134.2)--(212.0,134.8)--(214.0,135.5)--(216.0,136.1)--(218.0,136.7)--(220.0,137.4)--
+    (222.0,138.0)--(224.0,138.6)--(226.0,139.2)--(228.0,139.8)--(230.0,140.4)--(232.0,141.1)--(234.0,141.7)--(236.0,142.3)--
+    (238.0,142.9)--(240.0,143.5)--(242.0,144.1)--(244.0,144.7)--(246.0,145.3)--(248.0,145.8)--(250.0,146.4)--(252.0,147.0)--
+    (254.0,147.6)--(256.0,148.2)--(258.0,148.8)--(260.0,149.3)--(262.0,149.9)--(264.0,150.5)--(266.0,151.0)--(268.0,151.6)--
+    (270.0,152.2)--(272.0,152.7)--(274.0,153.3)--(276.0,153.9)--(278.0,154.4)--(280.0,155.0)--(282.0,155.5)--(284.0,156.1)--
+    (286.0,156.6)--(288.0,157.2)--(290.0,157.7)--(292.0,158.2)--(294.0,158.8)--(296.0,159.3)--(298.0,159.9)--(300.0,160.4)--
+    (302.0,160.9)--(304.0,161.5)--(306.0,162.0)--(308.0,162.5)--(310.0,163.1)--(312.0,163.6)--(314.0,164.1)--(316.0,164.6)--
+    (318.0,165.1)--(320.0,165.7)--(322.0,166.2)--(324.0,166.7)--(326.0,167.2)--(328.0,167.7)--(330.0,168.2)--(332.0,168.7)--
+    (334.0,169.2)--(336.0,169.8)--(338.0,170.3)--(340.0,170.8)--(342.0,171.3)--(344.0,171.8)--(346.0,172.3)--(348.0,172.8)--
+    (350.0,173.3)--(352.0,173.7)--(354.0,174.2)--(356.0,174.7)--(358.0,175.2)--(360.0,175.7)--(362.0,176.2)--(364.0,176.7)--
+    (366.0,177.2)--(368.0,177.7)--(370.0,178.1)--(372.0,178.6)--(374.0,179.1)--(376.0,179.6)--(378.0,180.0)--(380.0,180.5)--
+    (382.0,181.0)--(384.0,181.5)--(386.0,181.9)--(388.0,182.4)--(390.0,182.9)--(392.0,183.4)--(394.0,183.8)--(396.0,184.3)--
+    (398.0,184.7)--(400.0,185.2)--(402.0,185.7)--(404.0,186.1)--(406.0,186.6)--(408.0,187.1)--(410.0,187.5)--(412.0,188.0)--
+    (414.0,188.4)--(416.0,188.9)--(418.0,189.3)--(420.0,189.8)--(422.0,190.2)--(424.0,190.7)--(426.0,191.1)--(428.0,191.6)--
+    (430.0,192.0)--(432.0,192.5)--(434.0,192.9)--(436.0,193.4)--(438.0,193.8)--(440.0,194.3)--(442.0,194.7)--(444.0,195.1)--
+    (446.0,195.6)--(448.0,196.0)--(450.0,196.4)--(452.0,196.9)--(454.0,197.3)--(456.0,197.8)--(458.0,198.2)--(460.0,198.6)--
+    (462.0,199.0)--(464.0,199.5)--(466.0,199.9)--(468.0,200.3)--(470.0,200.8)--(472.0,201.2)--(474.0,201.6)--(476.0,202.0)--
+    (478.0,202.5)--(480.0,202.9)--(482.0,203.3)--(484.0,203.7)--(486.0,204.2)--(488.0,204.6)--(490.0,205.0)--(492.0,205.4)--
+    (494.0,205.8)--(496.0,206.2)--(498.0,206.7)--(500.0,207.1)--(502.0,207.5)--(504.0,207.9)--(506.0,208.3)--(508.0,208.7)--
+    (510.0,209.1)--(512.0,209.5)--(514.0,209.9)--(516.0,210.4)--(518.0,210.8)--(520.0,211.2)--(522.0,211.6)--(524.0,212.0)--
+    (526.0,212.4)--(528.0,212.8)--(530.0,213.2)--(532.0,213.6)--(534.0,214.0)--(536.0,214.4)--(538.0,214.8)--(540.0,215.2)--
+    (542.0,215.6)--(544.0,216.0)--(546.0,216.4)--(548.0,216.8)--(550.0,217.2)--(552.0,217.6)--(554.0,218.0)--(556.0,218.4)--
+    (558.0,218.8)--(560.0,219.1)--(562.0,219.5)--(564.0,219.9)--(566.0,220.3)--(568.0,220.7)--(570.0,221.1)--(572.0,221.5)--
+    (574.0,221.9)--(576.0,222.2)--(578.0,222.6)--(580.0,223.0)--(582.0,223.4)--(584.0,223.8)--(586.0,224.2)--(588.0,224.6)--
+    (590.0,224.9);
+  \path[fill=ockmerered] (0.8,8.5) circle (3.6);
+  \draw[draw=black,line width=0.34pt,line join=round] (0.0,-7.0)--(590.0,-7.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,236.0)--(-7.0,0.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (0.0,-7.0)--(0.0,-14.5);
+  \draw[draw=black,line width=0.34pt,line join=round] (9.8,-7.0)--(9.8,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (19.7,-7.0)--(19.7,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (29.5,-7.0)--(29.5,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (39.3,-7.0)--(39.3,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (49.2,-7.0)--(49.2,-12.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (59.0,-7.0)--(59.0,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (68.8,-7.0)--(68.8,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (78.7,-7.0)--(78.7,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (88.5,-7.0)--(88.5,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (98.3,-7.0)--(98.3,-14.5);
+  \draw[draw=black,line width=0.34pt,line join=round] (108.2,-7.0)--(108.2,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (118.0,-7.0)--(118.0,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (127.8,-7.0)--(127.8,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (137.7,-7.0)--(137.7,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (147.5,-7.0)--(147.5,-12.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (157.3,-7.0)--(157.3,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (167.2,-7.0)--(167.2,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (177.0,-7.0)--(177.0,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (186.8,-7.0)--(186.8,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (196.7,-7.0)--(196.7,-14.5);
+  \draw[draw=black,line width=0.34pt,line join=round] (206.5,-7.0)--(206.5,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (216.3,-7.0)--(216.3,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (226.2,-7.0)--(226.2,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (236.0,-7.0)--(236.0,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (245.8,-7.0)--(245.8,-12.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (255.7,-7.0)--(255.7,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (265.5,-7.0)--(265.5,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (275.3,-7.0)--(275.3,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (285.2,-7.0)--(285.2,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (295.0,-7.0)--(295.0,-14.5);
+  \draw[draw=black,line width=0.34pt,line join=round] (304.8,-7.0)--(304.8,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (314.7,-7.0)--(314.7,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (324.5,-7.0)--(324.5,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (334.3,-7.0)--(334.3,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (344.2,-7.0)--(344.2,-12.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (354.0,-7.0)--(354.0,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (363.8,-7.0)--(363.8,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (373.7,-7.0)--(373.7,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (383.5,-7.0)--(383.5,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (393.3,-7.0)--(393.3,-14.5);
+  \draw[draw=black,line width=0.34pt,line join=round] (403.2,-7.0)--(403.2,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (413.0,-7.0)--(413.0,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (422.8,-7.0)--(422.8,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (432.7,-7.0)--(432.7,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (442.5,-7.0)--(442.5,-12.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (452.3,-7.0)--(452.3,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (462.2,-7.0)--(462.2,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (472.0,-7.0)--(472.0,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (481.8,-7.0)--(481.8,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (491.7,-7.0)--(491.7,-14.5);
+  \draw[draw=black,line width=0.34pt,line join=round] (501.5,-7.0)--(501.5,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (511.3,-7.0)--(511.3,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (521.2,-7.0)--(521.2,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (531.0,-7.0)--(531.0,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (540.8,-7.0)--(540.8,-12.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (550.7,-7.0)--(550.7,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (560.5,-7.0)--(560.5,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (570.3,-7.0)--(570.3,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (580.2,-7.0)--(580.2,-10.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (590.0,-7.0)--(590.0,-14.5);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,0.0)--(-14.5,0.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,8.4)--(-10.0,8.4);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,16.9)--(-10.0,16.9);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,25.3)--(-10.0,25.3);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,33.7)--(-10.0,33.7);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,42.1)--(-12.0,42.1);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,50.6)--(-10.0,50.6);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,59.0)--(-10.0,59.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,67.4)--(-10.0,67.4);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,75.9)--(-10.0,75.9);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,84.3)--(-14.5,84.3);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,92.7)--(-10.0,92.7);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,101.1)--(-10.0,101.1);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,109.6)--(-10.0,109.6);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,118.0)--(-10.0,118.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,126.4)--(-12.0,126.4);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,134.9)--(-10.0,134.9);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,143.3)--(-10.0,143.3);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,151.7)--(-10.0,151.7);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,160.1)--(-10.0,160.1);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,168.6)--(-14.5,168.6);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,177.0)--(-10.0,177.0);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,185.4)--(-10.0,185.4);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,193.9)--(-10.0,193.9);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,202.3)--(-10.0,202.3);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,210.7)--(-12.0,210.7);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,219.1)--(-10.0,219.1);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,227.6)--(-10.0,227.6);
+  \draw[draw=black,line width=0.34pt,line join=round] (-7.0,236.0)--(-10.0,236.0);
+  \node[inner sep=0,font=\scriptsize] at (0.0,-24.0) {$0$};
+  \node[inner sep=0,font=\scriptsize] at (98.3,-24.0) {$200$};
+  \node[inner sep=0,font=\scriptsize] at (196.7,-24.0) {$400$};
+  \node[inner sep=0,font=\scriptsize] at (295.0,-24.0) {$600$};
+  \node[inner sep=0,font=\scriptsize] at (393.3,-24.0) {$800$};
+  \node[inner sep=0,font=\scriptsize] at (491.7,-24.0) {$1000$};
+  \node[anchor=east,inner sep=0,font=\scriptsize] at (-18.0,0.0) {$0$};
+  \node[anchor=east,inner sep=0,font=\scriptsize] at (-18.0,84.3) {$100$};
+  \node[anchor=east,inner sep=0,font=\scriptsize] at (-18.0,168.6) {$200$};
+  \node[anchor=east,inner sep=0,font=\footnotesize] at (590.0,-24.0) {$h$};
+  \node[anchor=west,inner sep=0,font=\footnotesize] at (-8.0,253.0) {$t(h)$};
+\end{tikzpicture}}
+\caption{两次日落相隔的秒数，随眼睛的高度而变，高度以米计。}
+\end{figure}
+
+曲线起初很陡：最先的两米值十一秒，再往上两米，便只值四秒半。
+
+\hypertarget{h13}{}\section{\texorpdfstring{雁背夕阳}{雁背夕阳}}
+
+\begin{cited}\item\relax
+烟中列岫青无数，雁背夕阳红欲暮。
+\end{cited}
+
+九百年前，周邦彦在《玉楼春》里写下这两句。\footnote[1]{周邦彦《玉楼春·桃溪不作从容住》，见《片玉词》。}低处，群山已没入青色的暮霭；高处，雁背上还载着夕阳。历来都说这是写景的妙笔，其实句句可以验算：雁飞得高，它的天际便沉得低，日落也就来得迟。
+
+雁飞得多高，词里没有说。设为 $p = 1000$ 米，那么地上日落之后，雁背还要红上
+\begin{equation*}
+  \frac{t(p)}{60} = 4.06
+\end{equation*}
+
+分钟。地上的人抬头望去，看见的正是第二次日落，只是站在高处的不是他，而是雁。
+
+初登之时，步步值钱。从沙滩往上三米，日落推迟 $t(4.7) - t(1.7) = 6.658$ 秒；到了 $p$ 米的高空，再上三米，只多得 $t(p + 3) - t(p) = 0.3651$ 秒。
+
+\hypertarget{h20}{}\section{\texorpdfstring{八十楼的两分钟}{八十楼的两分钟}}
+
+在迪拜，这是日常的规矩。斋月里，日落之后方可开斋。2011 年，当地宗教事务部门请哈利法塔高层的住户多等片刻：八十层以上两分钟，一百五十层以上三分钟。\footnote[2]{见 Gulf News 与 The National 2011 年 8 月的报道。}照上面的公式，两分钟对应 $243$ 米，三分钟对应 $546$ 米，恰是上海之巅观光厅的高度。\footnote[3]{上海中心大厦第 118 层，据公开报道高 546 米，自地面算起。}
+
+{\small
+\begin{longtable}{lrr}
+\toprule
+{}立足之处 & 高出海面（米） & 多得的日光（秒）\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+{}沙滩上 & 1.7 & $t(1.7) = 10.05$\\
+{}上海之巅观光厅 & 546 & $t(546) = 180$\\
+{}崂山之巅 & 1132.7 & $t(1132.7) = 259.3$\\
+\end{longtable}}
+
+\hypertarget{h23}{}\section{\texorpdfstring{用一条毛巾丈量地球}{用一条毛巾丈量地球}}
+
+现在反过来算。你知道自己有多高，秒表告诉你第二次日落迟了多久。设眼睛离地 $a = 1.6$ 米，测得 $T = 10$ 秒，那么地球的半径，以千米计，便是
+\begin{equation*}
+  r = \frac{2 a}{1000} \left( \frac{86400}{2 \pi T} \right)^2 = 6050.9
+\end{equation*}
+
+真实的数值约为 6371。这个主意发表于 1979 年，原题就叫“把日落看两遍”。\footnote[4]{Dennis Rawlins, “Doubling your sunsets or how anyone can measure the earth's size with wristwatch and meterstick,” \emph{American Journal of Physics} 47 (1979), 126–128.}
+
+把 $T$ 拨动一秒，看看拇指慢了半拍，代价有多大。
+
+\hypertarget{h28}{}\section{\texorpdfstring{略去了什么}{略去了什么}}
+
+只有在赤道附近，太阳才径直落下；在别处，它斜着沉落，第二次日落也就来得更迟。空气还会把光线折弯，所以真正的天际，比三角形所说的略高一些。而当眼睛离海面不到两米，一道三十厘米的浪也不能忽略。
+
+\end{document}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ockmere.github.io/sitemap.xml

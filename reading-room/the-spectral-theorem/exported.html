@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Ockmere">
+<meta http-equiv="Content-Security-Policy" content="script-src 'nonce-9fb9a8856c2719d5'; object-src 'none'; base-uri 'none'">
+<title>The Spectral Theorem for Symmetric Matrices</title>
+<style>
+:root{color-scheme:light dark;--paper:#f8f9f9;--ink:#15191b;--soft:#5d6467;--faint:#c3c9cb}
+@media(prefers-color-scheme:dark){:root{--paper:#000;--ink:#c8c3ba;--soft:#8f8b85;--faint:#4a4845}}
+html{background:var(--paper);color:var(--ink);font:1.125rem/1.62 "Sitka Text",Charter,Georgia,"Noto Serif","Noto Serif SC","Songti SC",SimSun,"Yu Mincho","Noto Naskh Arabic","Nirmala UI",serif;-webkit-text-size-adjust:100%}
+body{margin:0}
+main{max-width:41rem;margin:0 auto;padding:4.5rem 1.4rem 7rem;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,h6{font-weight:600;line-height:1.25;margin:2.2em 0 .6em;text-wrap:balance}
+h1{font-size:2rem}h2{font-size:1.42rem}h3{font-size:1.16rem}h4,h5,h6{font-size:1rem}
+header{margin:0 0 2.6rem;padding:0 0 1.1rem;border-bottom:1px solid var(--faint)}
+header h1,main>h1:first-child{margin:0 0 .3em}
+header p{margin:0;color:var(--soft);font:.86rem/1.5 system-ui,sans-serif}
+p,ul,ol,blockquote,table,pre,figure,.math{margin:0 0 1.15em}
+li{margin:.25em 0}li>p{margin:0 0 .5em}
+ul.tasks{list-style:none;padding-inline-start:1.2em}
+a{color:inherit;text-decoration-color:var(--soft);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+blockquote{border-inline-start:1px solid var(--soft);padding-inline-start:1.2em;margin-inline:0;color:var(--soft)}
+code,pre{font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:.86em}
+pre code{font-size:1em}
+pre{overflow-x:auto;padding:.2em 0 .2em 1.1em;border-inline-start:1px solid var(--faint);line-height:1.5}
+hr{border:0;border-top:1px solid var(--faint);margin:2.6em auto;width:30%}
+img{max-width:100%;height:auto}
+p>img:only-child{display:block;margin:0 auto}
+figure{margin:2.2em 0}
+figcaption{color:var(--soft);font-size:.93em;line-height:1.5}
+.math{text-align:center;overflow-x:auto;overflow-y:hidden;padding:.25em 0}
+math{font-size:1.06em;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math}
+/* browsers set the dot of a derivative on the letter itself */
+mover[accent]>mo{padding-bottom:.07em}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;margin-inline:auto;font-size:.95em}
+th,td{padding:.36em .9em;text-align:start;font-variant-numeric:lining-nums tabular-nums}
+thead th{border-top:1px solid var(--ink);border-bottom:1px solid var(--soft);font-weight:600}
+tbody tr:last-child td{border-bottom:1px solid var(--ink)}
+sup,sub{line-height:0}
+.notes{margin-top:3.4rem;padding-top:1rem;border-top:1px solid var(--faint);font-size:.9em;color:var(--soft)}
+:target{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+@media print{html{font-size:10.5pt;background:none}main{max-width:none;padding:0}}
+/* equations with numbers at the edge */
+.ok-numbered{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content) minmax(max-content,1fr);align-items:center}
+.ok-numbered>:first-child{grid-column:2;min-width:0;overflow-x:auto;overflow-y:hidden}
+.ok-number{justify-self:end;padding-left:1em}
+.ok-rows{position:relative;padding-left:3em;padding-right:3em}
+/* theorems, calls to attention, contents, sources */
+.ok-named{margin:0 0 1.5em}
+.ok-title{margin:0 0 .35em}
+.ok-named>p:last-child{margin-bottom:0}
+.ok-theorem>p,.ok-lemma>p,.ok-corollary>p,.ok-proposition>p,.ok-conjecture>p,.ok-theorem li,.ok-lemma li,.ok-corollary li,.ok-proposition li,.ok-conjecture li{font-style:italic}
+:is(.ok-theorem,.ok-lemma,.ok-corollary,.ok-proposition,.ok-conjecture) em{font-style:normal}
+.ok-named>.ok-title{font-style:normal}
+.ok-proof::after{content:"\25FB";display:block;text-align:end;font-style:normal}
+.ok-proof:has(>p:last-child:not(.ok-title))::after{content:none}
+.ok-proof>p:last-child:not(.ok-title)::after{content:"\25FB";float:inline-end;font-style:normal;margin-inline-start:1em}
+.ok-proof>.ok-title strong{font-weight:400;font-style:italic}
+.ok-abstract{margin-inline:2em;font-size:.93em}
+.ok-note,.ok-tip,.ok-important,.ok-warning,.ok-caution,.ok-info,.ok-call{border-inline-start:2px solid var(--soft);padding-inline-start:1.2em;color:var(--ink)}
+.ok-contents{margin:0 0 1.6em;line-height:1.75}
+.ok-contents a{text-decoration-color:transparent}
+.ok-reference{padding-inline-start:2em;text-indent:-2em;margin-bottom:.6em;overflow-wrap:anywhere}
+caption{caption-side:top;padding:0 0 .6em;color:var(--soft)}
+dt{font-weight:600}dd{margin:0 0 .6em;margin-inline-start:1.6em}dl{margin:0 0 1.15em}
+kbd{font:.82em/1 "Cascadia Mono",Consolas,monospace;border:1px solid var(--faint);border-radius:3px;padding:.1em .35em}
+mark{background:color-mix(in srgb,#e6b800 38%,transparent);color:inherit}
+</style>
+</head>
+<body>
+<main>
+<header><h1>The Spectral Theorem for Symmetric Matrices</h1><p>Hannah Whitfield  ·  October 2026</p></header>
+<nav class="ok-contents"><a href="#sec:why">1 Why symmetric matrices are easy</a><br><a href="#three-steps">2 Three steps</a><br><a href="#sec:example">3 An example by hand</a><br><a href="#exercises">4 Exercises</a><br><a href="#sec:answers">A Answers</a><br><a href="#references">References</a></nav>
+<h1 id="sec:why">1 Why symmetric matrices are easy</h1>
+<p>Most matrices cannot be diagonalized over the real numbers. A rotation of the plane by a right angle,</p>
+<div class="math"><math display="block"><mrow><mi>R</mi><mo>=</mo><mrow><mo stretchy="true">(</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mrow><mo>−</mo><mn>1</mn></mrow></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo stretchy="true">)</mo></mrow><mo>,</mo></mrow></math></div>
+<p>has no real eigenvector at all, and the shear <math><mrow><mo stretchy="true">(</mo><mtable><mtr><mtd style="padding:.05em .2em"><mn>1</mn></mtd><mtd style="padding:.05em .2em"><mn>1</mn></mtd></mtr><mtr><mtd style="padding:.05em .2em"><mn>0</mn></mtd><mtd style="padding:.05em .2em"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true">)</mo></mrow></math> has only one direction of them. Symmetric matrices never fail in either way. These notes prove it from scratch, following the spirit of [<a href="#ref-axler2015">1</a>, ch. 7]. All we need is the dot product <math><mrow><mo form="prefix" stretchy="false">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">⟩</mo><mo>=</mo><msup><mi>x</mi><mi>𝖳</mi></msup><mi>y</mi></mrow></math> and one fact from calculus.</p>
+<section class="ok-named ok-definition" id="def:sym">
+<p class="ok-title"><strong>Definition 1 (</strong><strong>Symmetric matrix</strong><strong>).</strong></p>
+<p>A matrix <math><mrow><mi>A</mi><mo>∈</mo><msup><mi>ℝ</mi><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow></msup></mrow></math> is <strong>symmetric</strong> if <span style="white-space:nowrap"><math><mrow><msup><mi>A</mi><mi>𝖳</mi></msup><mo>=</mo><mi>A</mi></mrow></math>,</span> that is,</p>
+<div id="eq:sym">
+<div class="math ok-numbered"><div><math display="block"><mrow><mo form="prefix" stretchy="false">⟨</mo><mi>A</mi><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">⟩</mo><mo>=</mo><mo form="prefix" stretchy="false">⟨</mo><mi>x</mi><mo>,</mo><mi>A</mi><mi>y</mi><mo form="postfix" stretchy="false">⟩</mo><mspace width="2em"/><mtext>for all </mtext><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup><mo>.</mo></mrow></math></div><span class="ok-number">(1)</span></div>
+</div>
+</section>
+<h1 id="three-steps">2 Three steps</h1>
+<section class="ok-named ok-lemma" id="lem:real">
+<p class="ok-title"><strong>Lemma 1 (</strong><strong>Real eigenvalues</strong><strong>).</strong></p>
+<p>Every eigenvalue of a real symmetric matrix is real.</p>
+</section>
+<section class="ok-named ok-proof">
+<p class="ok-title"><strong>Proof.</strong></p>
+<p>Let <math><mrow><mi>A</mi><mi>z</mi><mo>=</mo><mi>λ</mi><mi>z</mi></mrow></math> with <span style="white-space:nowrap"><math><mrow><mi>z</mi><mo>∈</mo><msup><mi>ℂ</mi><mi>n</mi></msup><mo>∖</mo><mo form="prefix" stretchy="false">&#123;</mo><mn>0</mn><mo form="postfix" stretchy="false">&#125;</mo></mrow></math>.</span> Write <math><msup><mi>z</mi><mo>∗</mo></msup></math> for the conjugate transpose. Since <math><mi>A</mi></math> is real and symmetric,</p>
+<div class="math"><math display="block"><mtable columnalign="right left" columnspacing="0em 1em" displaystyle="true"><mtr><mtd style="text-align:right;text-align:-webkit-right;padding-right:0"><mrow><mi>λ</mi><mspace width="0.1667em"/><msup><mi>z</mi><mo>∗</mo></msup><mi>z</mi></mrow></mtd><mtd style="text-align:left;padding-left:0"><mrow><mo>=</mo><msup><mi>z</mi><mo>∗</mo></msup><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mi>z</mi><mo form="postfix" stretchy="false">)</mo></mrow></mtd><mtd style="text-align:right;text-align:-webkit-right;padding:0 0 0 1em"><mrow></mrow></mtd><mtd style="text-align:left;padding-left:0"><mrow></mrow></mtd></mtr><mtr><mtd style="text-align:right;text-align:-webkit-right;padding-right:0"><mrow></mrow></mtd><mtd style="text-align:left;padding-left:0"><mrow><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mi>z</mi><msup><mo form="postfix" stretchy="false">)</mo><mo>∗</mo></msup><mi>z</mi></mrow></mtd><mtd style="text-align:right;text-align:-webkit-right;padding:0 0 0 1em"><mrow></mrow></mtd><mtd style="text-align:left;padding-left:0"><mrow><mtext>because </mtext><msup><mi>A</mi><mo>∗</mo></msup><mo>=</mo><mi>A</mi></mrow></mtd></mtr><mtr><mtd style="text-align:right;text-align:-webkit-right;padding-right:0"><mrow></mrow></mtd><mtd style="text-align:left;padding-left:0"><mrow><mo>=</mo><mover><mrow style="border-top:.05em solid;padding-top:.1em"><mi>λ</mi></mrow><mo style="visibility:hidden;font-size:.01em">¯</mo></mover><mspace width="0.1667em"/><msup><mi>z</mi><mo>∗</mo></msup><mi>z</mi><mo>.</mo></mrow></mtd><mtd style="text-align:right;text-align:-webkit-right;padding:0 0 0 1em"><mrow></mrow></mtd><mtd style="text-align:left;padding-left:0"><mrow></mrow></mtd></mtr></mtable></math></div>
+<p>As <span style="white-space:nowrap"><math><mrow><msup><mi>z</mi><mo>∗</mo></msup><mi>z</mi><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mo stretchy="false" lspace="0" rspace="0">&#124;</mo><msub><mi>z</mi><mi>k</mi></msub><msup><mo stretchy="false" lspace="0" rspace="0">&#124;</mo><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow></math>,</span> we may divide, and <span style="white-space:nowrap"><math><mrow><mi>λ</mi><mo>=</mo><mover><mrow style="border-top:.05em solid;padding-top:.1em"><mi>λ</mi></mrow><mo style="visibility:hidden;font-size:.01em">¯</mo></mover></mrow></math>.</span></p>
+</section>
+<section class="ok-named ok-lemma" id="lem:orth">
+<p class="ok-title"><strong>Lemma 2 (</strong><strong>Orthogonal eigenvectors</strong><strong>).</strong></p>
+<p>Eigenvectors that belong to different eigenvalues of a symmetric matrix are orthogonal.</p>
+</section>
+<section class="ok-named ok-proof">
+<p class="ok-title"><strong>Proof.</strong></p>
+<p>If <math><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>λ</mi><mi>x</mi></mrow></math> and <span style="white-space:nowrap"><math><mrow><mi>A</mi><mi>y</mi><mo>=</mo><mi>μ</mi><mi>y</mi></mrow></math>,</span> then <a href="#eq:sym">Equation (1)</a> gives <span style="white-space:nowrap"><math><mrow><mi>λ</mi><mo form="prefix" stretchy="false">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">⟩</mo><mo>=</mo><mi>μ</mi><mo form="prefix" stretchy="false">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">⟩</mo></mrow></math>,</span> so</p>
+<div class="math"><math display="block"><mrow><mo form="prefix" stretchy="false">(</mo><mi>λ</mi><mo>−</mo><mi>μ</mi><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo form="postfix" stretchy="false">⟩</mo><mo>=</mo><mn>0</mn><mo>.</mo></mrow></math></div>
+<p>The first factor is not zero.</p>
+</section>
+<section class="ok-named ok-theorem" id="thm:spectral">
+<p class="ok-title"><strong>Theorem 1 (</strong><strong>Spectral theorem</strong><strong>).</strong></p>
+<p>Let <math><mi>A</mi></math> be a real symmetric <math><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow></math> matrix. Then there are an orthogonal matrix <math><mi>Q</mi></math> and real numbers <math><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>≥</mo><mo>⋯</mo><mo>≥</mo><msub><mi>λ</mi><mi>n</mi></msub></mrow></math> with</p>
+<div class="math ok-numbered"><div><math display="block"><mrow><mi>A</mi><mo>=</mo><mi>Q</mi><mi mathvariant="normal">Λ</mi><msup><mi>Q</mi><mi>𝖳</mi></msup><mo>=</mo><mrow><mo stretchy="true">&#91;</mo><mtable><mtr><mtd style="border-right:1px solid"><mrow></mrow></mtd><mtd style="border-right:1px solid"><mrow></mrow></mtd><mtd style="border-right:1px solid"><mrow></mrow></mtd><mtd><mrow></mrow></mtd></mtr><mtr><mtd style="border-right:1px solid"><msub><mi>q</mi><mn>1</mn></msub></mtd><mtd style="border-right:1px solid"><msub><mi>q</mi><mn>2</mn></msub></mtd><mtd style="border-right:1px solid"><mo>⋯</mo></mtd><mtd><msub><mi>q</mi><mi>n</mi></msub></mtd></mtr><mtr><mtd style="border-right:1px solid"><mrow></mrow></mtd><mtd style="border-right:1px solid"><mrow></mrow></mtd><mtd style="border-right:1px solid"><mrow></mrow></mtd><mtd><mrow></mrow></mtd></mtr></mtable><mo stretchy="true">&#93;</mo></mrow><mrow><mo stretchy="true">&#91;</mo><mtable><mtr><mtd><msub><mi>λ</mi><mn>1</mn></msub></mtd><mtd><mrow></mrow></mtd><mtd><mrow></mrow></mtd><mtd><mrow></mrow></mtd></mtr><mtr><mtd><mrow></mrow></mtd><mtd><msub><mi>λ</mi><mn>2</mn></msub></mtd><mtd><mrow></mrow></mtd><mtd><mrow></mrow></mtd></mtr><mtr><mtd><mrow></mrow></mtd><mtd><mrow></mrow></mtd><mtd><mo>⋱</mo></mtd><mtd><mrow></mrow></mtd></mtr><mtr><mtd><mrow></mrow></mtd><mtd><mrow></mrow></mtd><mtd><mrow></mrow></mtd><mtd><msub><mi>λ</mi><mi>n</mi></msub></mtd></mtr></mtable><mo stretchy="true">&#93;</mo></mrow><mrow><mo stretchy="true">&#91;</mo><mtable><mtr><mtd><msubsup><mi>q</mi><mn>1</mn><mi>𝖳</mi></msubsup></mtd></mtr><mtr><mtd style="border-top:1px solid"><msubsup><mi>q</mi><mn>2</mn><mi>𝖳</mi></msubsup></mtd></mtr><mtr><mtd style="border-top:1px solid"><mo>⋮</mo></mtd></mtr><mtr><mtd style="border-top:1px solid"><msubsup><mi>q</mi><mi>n</mi><mi>𝖳</mi></msubsup></mtd></mtr></mtable><mo stretchy="true">&#93;</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>λ</mi><mi>k</mi></msub><mspace width="0.1667em"/><msub><mi>q</mi><mi>k</mi></msub><msubsup><mi>q</mi><mi>k</mi><mi>𝖳</mi></msubsup><mo>.</mo></mrow></math></div><span class="ok-number">(2)</span></div>
+</section>
+<section class="ok-named ok-proof">
+<p class="ok-title"><strong>Proof.</strong></p>
+<p>We use induction on <span style="white-space:nowrap"><math><mi>n</mi></math>;</span> for <math><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math> there is nothing to show.</p>
+<ol>
+<li>The function <math><mrow><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mo form="prefix" stretchy="false">⟨</mo><mi>A</mi><mi>x</mi><mo>,</mo><mi>x</mi><mo form="postfix" stretchy="false">⟩</mo></mrow></math> is continuous, and the unit sphere is compact. So <math><mi>f</mi></math> has a maximum there, say at <span style="white-space:nowrap"><math><msub><mi>q</mi><mn>1</mn></msub></math>.</span></li>
+<li>For every unit vector <math><mrow><mi>v</mi><mo>⊥</mo><msub><mi>q</mi><mn>1</mn></msub></mrow></math> the curve <math><mrow><mi>x</mi><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>q</mi><mn>1</mn></msub><mspace width="0.167em"/><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.167em"/><mi>t</mi><mo>+</mo><mi>v</mi><mspace width="0.167em"/><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.167em"/><mi>t</mi></mrow></math> stays on the sphere. Its value <math><mrow><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo></mrow></math> is greatest at <span style="white-space:nowrap"><math><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math>,</span> so<div class="math"><math display="block"><mrow><mn>0</mn><mo>=</mo><msub><mrow><mrow><mfrac><mi mathvariant="normal">d</mi><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac><mi>f</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="prefix" stretchy="false">(</mo><mi>t</mi><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">)</mo></mrow><mo stretchy="true">&#124;</mo></mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></msub><mo>=</mo><mn>2</mn><mo form="prefix" stretchy="false">⟨</mo><mi>A</mi><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mi>v</mi><mo form="postfix" stretchy="false">⟩</mo><mo>.</mo></mrow></math></div>
+</li>
+<li>Hence <math><mrow><mi>A</mi><msub><mi>q</mi><mn>1</mn></msub></mrow></math> is orthogonal to everything that is orthogonal to <span style="white-space:nowrap"><math><msub><mi>q</mi><mn>1</mn></msub></math>.</span> It is a multiple of <span style="white-space:nowrap"><math><msub><mi>q</mi><mn>1</mn></msub></math>:</span> <span style="white-space:nowrap"><math><mrow><mi>A</mi><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>q</mi><mn>1</mn></msub></mrow></math>.</span></li>
+<li>If <span style="white-space:nowrap"><math><mrow><mi>v</mi><mo>⊥</mo><msub><mi>q</mi><mn>1</mn></msub></mrow></math>,</span> then <span style="white-space:nowrap"><math><mrow><mo form="prefix" stretchy="false">⟨</mo><mi>A</mi><mi>v</mi><mo>,</mo><msub><mi>q</mi><mn>1</mn></msub><mo form="postfix" stretchy="false">⟩</mo><mo>=</mo><mo form="prefix" stretchy="false">⟨</mo><mi>v</mi><mo>,</mo><mi>A</mi><msub><mi>q</mi><mn>1</mn></msub><mo form="postfix" stretchy="false">⟩</mo><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><mo form="prefix" stretchy="false">⟨</mo><mi>v</mi><mo>,</mo><msub><mi>q</mi><mn>1</mn></msub><mo form="postfix" stretchy="false">⟩</mo><mo>=</mo><mn>0</mn></mrow></math>.</span> So <math><mi>A</mi></math> maps the space <math><msubsup><mi>q</mi><mn>1</mn><mo>⊥</mo></msubsup></math> to itself, and there the induction hypothesis applies.</li>
+</ol>
+</section>
+<section class="ok-named ok-remark">
+<p class="ok-title"><strong>Remark.</strong></p>
+<p>The proof does not use <a href="#lem:real">Lemma 1</a>. It shows once more that real eigenvalues exist, and this argument is the one that survives in infinite dimensions.</p>
+</section>
+<section class="ok-named ok-corollary" id="cor:rayleigh">
+<p class="ok-title"><strong>Corollary 1 (</strong><strong>Rayleigh quotient</strong><strong>).</strong></p>
+<p>For a symmetric matrix <span style="white-space:nowrap"><math><mi>A</mi></math>,</span></p>
+<div class="math"><math display="block"><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>=</mo><munder><mo movablelimits="true" form="prefix" lspace="0" rspace="0">max</mo><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></munder><mo>&#x2061;</mo><mspace width="0.167em"/><mfrac><mrow><mo form="prefix" stretchy="false">⟨</mo><mi>A</mi><mi>x</mi><mo>,</mo><mi>x</mi><mo form="postfix" stretchy="false">⟩</mo></mrow><mrow><mo form="prefix" stretchy="false">⟨</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo form="postfix" stretchy="false">⟩</mo></mrow></mfrac><mo>,</mo><mspace width="2em"/><msub><mi>λ</mi><mi>n</mi></msub><mo>=</mo><munder><mo movablelimits="true" form="prefix" lspace="0" rspace="0">min</mo><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></munder><mo>&#x2061;</mo><mspace width="0.167em"/><mfrac><mrow><mo form="prefix" stretchy="false">⟨</mo><mi>A</mi><mi>x</mi><mo>,</mo><mi>x</mi><mo form="postfix" stretchy="false">⟩</mo></mrow><mrow><mo form="prefix" stretchy="false">⟨</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo form="postfix" stretchy="false">⟩</mo></mrow></mfrac><mo>.</mo></mrow></math></div>
+</section>
+<h1 id="sec:example">3 An example by hand</h1>
+<p>Take</p>
+<div id="eq:char">
+<div class="math ok-numbered"><div><math display="block"><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true">&#91;</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo stretchy="true">&#93;</mo></mrow><mo>,</mo><mspace width="2em"/><mi>det</mi><mo>&#x2061;</mo><mo form="prefix" stretchy="false">(</mo><mi>A</mi><mo>−</mo><mi>λ</mi><mi>I</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mrow><mo stretchy="true">&#124;</mo><mtable><mtr><mtd><mrow><mn>2</mn><mo>−</mo><mi>λ</mi></mrow></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mrow><mn>2</mn><mo>−</mo><mi>λ</mi></mrow></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mrow><mn>2</mn><mo>−</mo><mi>λ</mi></mrow></mtd></mtr></mtable><mo stretchy="true">&#124;</mo></mrow><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>λ</mi><mo form="postfix" stretchy="false">)</mo><mrow><mo stretchy="true">&#91;</mo><mrow><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>λ</mi><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mn>2</mn></mrow><mo stretchy="true">&#93;</mo></mrow><mo>.</mo></mrow></math></div><span class="ok-number">(3)</span></div>
+</div>
+<p>The roots of <a href="#eq:char">Equation (3)</a> and the eigenvectors stand in <a href="#tbl:eigen">Table 1</a>.</p>
+<div class="wide"><table id="tbl:eigen">
+<caption><strong>Table 1. </strong>The eigenvalues of <a href="#eq:char">Equation (3)</a> and one eigenvector for each</caption>
+<thead><tr><th style="text-align:center"><math><mi>k</mi></math></th><th style="text-align:center"><math><msub><mi>λ</mi><mi>k</mi></msub></math></th><th style="text-align:center">Eigenvector, not normalized</th><th style="text-align:center"><math><mrow><mo form="prefix" stretchy="false">‖</mo><mo form="prefix">⋅</mo><mo form="postfix" stretchy="false">‖</mo></mrow></math></th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align:center">1</td><td style="text-align:center"><math><mrow><mn>2</mn><mo>+</mo><msqrt><mn>2</mn></msqrt></mrow></math></td><td style="text-align:center"><math><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><msqrt><mn>2</mn></msqrt><mo>,</mo><mn>1</mn><msup><mo form="postfix" stretchy="false">)</mo><mi>𝖳</mi></msup></mrow></math></td><td style="text-align:center"><math><mn>2</mn></math></td></tr>
+<tr><td style="text-align:center">2</td><td style="text-align:center"><math><mn>2</mn></math></td><td style="text-align:center"><math><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mo form="prefix">−</mo><mn>1</mn><msup><mo form="postfix" stretchy="false">)</mo><mi>𝖳</mi></msup></mrow></math></td><td style="text-align:center"><math><msqrt><mn>2</mn></msqrt></math></td></tr>
+<tr><td style="text-align:center">3</td><td style="text-align:center"><math><mrow><mn>2</mn><mo>−</mo><msqrt><mn>2</mn></msqrt></mrow></math></td><td style="text-align:center"><math><mrow><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mo form="prefix">−</mo><msqrt><mn>2</mn></msqrt><mo>,</mo><mn>1</mn><msup><mo form="postfix" stretchy="false">)</mo><mi>𝖳</mi></msup></mrow></math></td><td style="text-align:center"><math><mn>2</mn></math></td></tr>
+</tbody>
+</table></div>
+<p>A quick check: the trace is <span style="white-space:nowrap"><math><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>6</mn><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>3</mn></msub></mrow></math>,</span> and</p>
+<div class="math"><math display="block"><mrow><mi>det</mi><mo>&#x2061;</mo><mspace width="0.167em"/><mi>A</mi><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>λ</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn><mspace width="0.1667em"/><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo>+</mo><msqrt><mn>2</mn></msqrt><mo form="postfix" stretchy="false">)</mo><mo form="prefix" stretchy="false">(</mo><mn>2</mn><mo>−</mo><msqrt><mn>2</mn></msqrt><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>4</mn><mo>.</mo></mrow></math></div>
+<h1 id="exercises">4 Exercises</h1>
+<section class="ok-named ok-exercise" id="ex:proj">
+<p class="ok-title"><strong>Exercise 1.</strong></p>
+<p>Show that <math><mrow><mi>P</mi><mo>=</mo><msub><mi>q</mi><mi>k</mi></msub><msubsup><mi>q</mi><mi>k</mi><mi>𝖳</mi></msubsup></mrow></math> satisfies <span style="white-space:nowrap"><math><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>=</mo><mi>P</mi><mo>=</mo><msup><mi>P</mi><mi>𝖳</mi></msup></mrow></math>.</span> What are its eigenvalues?</p>
+</section>
+<section class="ok-named ok-exercise" id="ex:quad">
+<p class="ok-title"><strong>Exercise 2.</strong></p>
+<p>Classify the curve <math><mrow><mn>5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mi>y</mi><mo>+</mo><mn>2</mn><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>6</mn></mrow></math> with <a href="#thm:spectral">Theorem 1</a>.</p>
+</section>
+<section class="ok-named ok-exercise">
+<p class="ok-title"><strong>Exercise 3.</strong></p>
+<p>Let <math><mi>A</mi></math> be symmetric with <span style="white-space:nowrap"><math><mrow><msub><mi>λ</mi><mi>n</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></math>.</span> Prove that</p>
+<div class="math"><math display="block"><mrow><mo form="prefix" stretchy="false">‖</mo><mi>x</mi><msub><mo form="postfix" stretchy="false">‖</mo><mi>A</mi></msub><mo>=</mo><msqrt><mrow><mo form="prefix" stretchy="false">⟨</mo><mi>A</mi><mi>x</mi><mo>,</mo><mi>x</mi><mo form="postfix" stretchy="false">⟩</mo></mrow></msqrt><mo>,</mo><mspace width="2em"/><mo form="prefix" stretchy="false">‖</mo><mi>x</mi><msub><mo form="postfix" stretchy="false">‖</mo><mi>A</mi></msub><mrow><mo stretchy="true">&#123;</mo><mtable columnalign="left"><mtr><mtd style="text-align:left"><mrow><mo>≤</mo><msqrt><msub><mi>λ</mi><mn>1</mn></msub></msqrt><mspace width="0.1667em"/><mo form="prefix" stretchy="false">‖</mo><mi>x</mi><mo form="postfix" stretchy="false">‖</mo><mo>,</mo></mrow></mtd></mtr><mtr><mtd style="text-align:left;padding-top:0.70em"><mrow><mo>≥</mo><msqrt><msub><mi>λ</mi><mi>n</mi></msub></msqrt><mspace width="0.1667em"/><mo form="prefix" stretchy="false">‖</mo><mi>x</mi><mo form="postfix" stretchy="false">‖</mo></mrow></mtd></mtr></mtable></mrow></mrow></math></div>
+<p>defines a norm. (<em>Hint:</em> use <a href="#cor:rayleigh">Corollary 1</a>.)</p>
+</section>
+<h1 id="sec:answers">A Answers</h1>
+<dl>
+<dt><a href="#ex:proj">Exercise 1</a></dt>
+<dd>The eigenvalues are <span style="white-space:nowrap"><math><mn>1</mn></math>,</span> once, and <span style="white-space:nowrap"><math><mn>0</mn></math>,</span> exactly <math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math> times.</dd>
+<dt><a href="#ex:quad">Exercise 2</a></dt>
+<dd>The matrix is <math><mrow><mo stretchy="true">(</mo><mtable><mtr><mtd style="padding:.05em .2em"><mn>5</mn></mtd><mtd style="padding:.05em .2em"><mn>2</mn></mtd></mtr><mtr><mtd style="padding:.05em .2em"><mn>2</mn></mtd><mtd style="padding:.05em .2em"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true">)</mo></mrow></math> with eigenvalues <math><mn>6</mn></math> and <span style="white-space:nowrap"><math><mn>1</mn></math>.</span> In the axes of its eigenvectors the curve is <span style="white-space:nowrap"><math><mrow><mn>6</mn><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mn>6</mn></mrow></math>:</span> an ellipse with half-axes <math><mn>1</mn></math> and <span style="white-space:nowrap"><math><msqrt><mn>6</mn></msqrt></math>.</span></dd>
+</dl>
+<h1 id="references">References</h1>
+<p class="ok-reference" id="ref-axler2015">[1] S. Axler, <em>Linear Algebra Done Right</em>. 3rd ed., Springer, Cham, 2015. <a href="https://doi.org/10.1007/978-3-319-11080-6">doi:10.1007/978-3-319-11080-6</a></p>
+</main>
+</body>
+</html>
