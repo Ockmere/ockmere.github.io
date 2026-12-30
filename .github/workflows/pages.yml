@@ -5,13 +5,13 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: Standard Linux runner
+        description: Standard GitHub-hosted runner
         type: choice
         options:
-          - ubuntu-24.04-arm
+          - ubuntu-latest
           - ubuntu-22.04
-          - ubuntu-slim
-        default: ubuntu-24.04-arm
+          - macos-15
+        default: ubuntu-latest
 permissions:
   contents: read
   pages: write
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main' && github.repository == 'Ockmere/ockmere.github.io'
-    runs-on: ${{ inputs.runner || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ inputs.runner == 'macos-15' && 'macos-15' || inputs.runner == 'ubuntu-22.04' && 'ubuntu-22.04' || 'ubuntu-latest' }}
     timeout-minutes: 10
     environment:
       name: github-pages
