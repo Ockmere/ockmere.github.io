@@ -3,31 +3,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      runner:
-        description: Deployment runner
-        type: choice
-        options:
-          - ubuntu-latest
-          - ubuntu-22.04
-          - macos-15
-          - isolated
-        default: ubuntu-latest
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 concurrency:
-  group: publish-pages
+  group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  package:
     if: github.ref == 'refs/heads/main' && github.repository == 'Ockmere/ockmere.github.io'
-    runs-on: ${{ inputs.runner == 'isolated' && format('pages-{0}-{1}', github.run_id, github.run_attempt) || inputs.runner == 'macos-15' && 'macos-15' || inputs.runner == 'ubuntu-22.04' && 'ubuntu-22.04' || 'ubuntu-latest' }}
-    timeout-minutes: 20
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,5 +21,16 @@ jobs:
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: .
+  deploy:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: publish
