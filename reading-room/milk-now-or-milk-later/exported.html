@@ -1843,7 +1843,7 @@ if(a===b)
 return 0;
 if(!(a===a&&b===b))
 return NaN;
-var fa=isFinite(a),fb=isFinite(b),r,m,p,o,sum,err,size,top,hole,todo,left,n,h,hid=[],cut,seen,grain,best,value;
+var fa=isFinite(a),fb=isFinite(b),r,m,p,o,sum,err,size,top,hole,todo,left,n,h,hid=[],crossings=[],cut,seen,grain,best,value;
 if(a>b)
 return-Ig(b,a,f,g,near);
 function place(x){
@@ -1853,7 +1853,10 @@ function scant(sum,off,size){return M.abs(sum)<1e3*off&&off>1e-12*size;}
 function kept(sum,off,size){return M.abs(sum)<=M.max(off,1e-15*size)?0:sum;}
 if(g)g.forEach(function(u){
 var at=function(x){return Sd(1)?u[1](place(x)):NaN;},x=T.map(function(t){return t[0];});
-hid=hid.concat(near(u[0],at,x,x.map(at)));
+var y=x.map(at);
+hid=hid.concat(near(u[0],at,x,y));
+if(u[0]===1)
+crossings=crossings.concat(near(3,at,x,y));
 });
 if(La||Gv)
 return NaN;
@@ -1919,8 +1922,19 @@ top=M.max(top,o.top);
 err+=o.off;
 hole=hole||o.hole;
 }
-if(err<=(hid.length?1e-9:r?1e-6:1e-7)*size&&!hole&&!(top>.3*size&&size>0)&&!scant(sum,err,size)&&(r||!hid.length))
+if(err<=(hid.length?1e-9:r?1e-6:1e-7)*size&&!hole&&!(top>.3*size&&size>0)&&!scant(sum,err,size)&&(r||!hid.length)){
+if(crossings.length){
+var check=0;
+cut=[-1,-.75,-.5,-.25,0,.25,.5,.75].concat(hid,crossings).sort(function(p,q){return p-q;});
+cut.push(1);
+cut=cut.reduce(function(c,x){return c.length&&x-c[c.length-1]<1e-14?c:c.concat(x);},[]);
+for(p=0;p+1<cut.length;p++)
+check+=piece((cut[p]+cut[p+1])/ 2, (cut[p + 1] - cut[p]) / 2).full;
+if(La||Gv||!(M.abs(check-kept(sum,err,size))<=1e-6*size))
+return NaN;
+}
 return kept(sum,err,size);
+}
 }
 grain=1e-8*size;
 best=1/ 0;
@@ -3607,7 +3621,10 @@ paced(my,build);
 if(window.ResizeObserver)
 new ResizeObserver(function(){
 if(box.clientWidth&&M.abs(box.clientWidth-W)>1)
+requestAnimationFrame(function(){
+if(box.clientWidth&&M.abs(box.clientWidth-W)>1)
 paced(my,build,true);
+});
 }).observe(box);
 F.push(my);
 watch(el,my,auto);

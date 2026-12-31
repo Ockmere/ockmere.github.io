@@ -2136,7 +2136,7 @@ if(a===b)
 return 0;
 if(!(a===a&&b===b))
 return NaN;
-var fa=isFinite(a),fb=isFinite(b),r,m,p,o,sum,err,size,top,hole,todo,left,n,h,hid=[],cut,seen,grain,best,value;
+var fa=isFinite(a),fb=isFinite(b),r,m,p,o,sum,err,size,top,hole,todo,left,n,h,hid=[],crossings=[],cut,seen,grain,best,value;
 if(a>b)
 return-Ig(b,a,f,g,near);
 function place(x){
@@ -2146,7 +2146,10 @@ function scant(sum,off,size){return M.abs(sum)<1e3*off&&off>1e-12*size;}
 function kept(sum,off,size){return M.abs(sum)<=M.max(off,1e-15*size)?0:sum;}
 if(g)g.forEach(function(u){
 var at=function(x){return Sd(1)?u[1](place(x)):NaN;},x=T.map(function(t){return t[0];});
-hid=hid.concat(near(u[0],at,x,x.map(at)));
+var y=x.map(at);
+hid=hid.concat(near(u[0],at,x,y));
+if(u[0]===1)
+crossings=crossings.concat(near(3,at,x,y));
 });
 if(La||Gv)
 return NaN;
@@ -2212,8 +2215,19 @@ top=M.max(top,o.top);
 err+=o.off;
 hole=hole||o.hole;
 }
-if(err<=(hid.length?1e-9:r?1e-6:1e-7)*size&&!hole&&!(top>.3*size&&size>0)&&!scant(sum,err,size)&&(r||!hid.length))
+if(err<=(hid.length?1e-9:r?1e-6:1e-7)*size&&!hole&&!(top>.3*size&&size>0)&&!scant(sum,err,size)&&(r||!hid.length)){
+if(crossings.length){
+var check=0;
+cut=[-1,-.75,-.5,-.25,0,.25,.5,.75].concat(hid,crossings).sort(function(p,q){return p-q;});
+cut.push(1);
+cut=cut.reduce(function(c,x){return c.length&&x-c[c.length-1]<1e-14?c:c.concat(x);},[]);
+for(p=0;p+1<cut.length;p++)
+check+=piece((cut[p]+cut[p+1])/ 2, (cut[p + 1] - cut[p]) / 2).full;
+if(La||Gv||!(M.abs(check-kept(sum,err,size))<=1e-6*size))
+return NaN;
+}
 return kept(sum,err,size);
+}
 }
 grain=1e-8*size;
 best=1/ 0;
@@ -2294,7 +2308,8 @@ function note(t,k,v){t.set(k,v)}
 const EXPONENT=0;
 const DIVISOR=1;
 const CONDITION=2;
-function sought(kind,g,x,u){if(kind===EXPONENT){return hidden(g,x,u);}let found=[];for(let i=1,z$1=x.length;i<z$1;i++){if(kind===CONDITION&&opposite(u[i-1],u[i])){found.push(turning(g,x[i-1],x[i],u[i-1]));}if(i+1===x.length){continue;}if(kind===CONDITION&&u[i]===0&&opposite(u[i-1],u[i+1])){found.push(x[i]);}let sign=(u[i]<0?-1:1);let a=sign*u[i-1];let b=sign*u[i];let c=sign*u[i+1];if(!(b>0&&b<=a&&b<c&&a<(1/0)&&c<(1/0))){continue;}let deep=(kind===DIVISOR?b/2.718281828459045:0);let before=i<2||!(meeting(x,u,i-2,i)*sign>deep);let behind=i+2>=x.length||!(meeting(x,u,i-1,i+1)*sign>deep);if(!before&&!behind){continue;}let r=.6180339887498949;let lo=x[i-1];let hi=x[i+1];let p=hi-r*(hi-lo);let q=lo+r*(hi-lo);let v=sign*g(p);let w=sign*g(q);for(let _$2=0,z$3=80;_$2<z$3;_$2++){if(v<0||w<0||hi-lo<=1e-14*mx(M.abs(lo),M.abs(hi))){break;}if(v<=w||isNaN(w)){hi=q;q=p;w=v;p=hi-r*(hi-lo);v=sign*g(p);}else{lo=p;p=q;v=w;q=lo+r*(hi-lo);w=sign*g(q);} }let [m,low]=(v<=w?[p,v]:[q,w]);if(low<0){found.push(turning(g,x[i-1],m,u[i-1]));found.push(turning(g,m,x[i+1],sign*low));}else if(kind===DIVISOR&&low<deep){let d=1e-12*mx(M.abs(x[i-1]),M.abs(x[i+1]));if(low>0&&mx((sign*g(m-d)),sign*g(m+d))<8*low){found.push(m);} } }return found;}
+const CROSSING=3;
+function sought(kind,g,x,u){if(kind===EXPONENT){return hidden(g,x,u);}let found=[];for(let i=1,z$1=x.length;i<z$1;i++){if((kind===CONDITION||kind===CROSSING)&&opposite(u[i-1],u[i])){found.push(turning(g,x[i-1],x[i],u[i-1]));}if(i+1===x.length){continue;}if((kind===CONDITION||kind===CROSSING)&&u[i]===0&&opposite(u[i-1],u[i+1])){found.push(x[i]);}if(kind===CROSSING){continue;}let sign=(u[i]<0?-1:1);let a=sign*u[i-1];let b=sign*u[i];let c=sign*u[i+1];if(!(b>0&&b<=a&&b<c&&a<(1/0)&&c<(1/0))){continue;}let deep=(kind===DIVISOR?b/2.718281828459045:0);let before=i<2||!(meeting(x,u,i-2,i)*sign>deep);let behind=i+2>=x.length||!(meeting(x,u,i-1,i+1)*sign>deep);if(!before&&!behind){continue;}let r=.6180339887498949;let lo=x[i-1];let hi=x[i+1];let p=hi-r*(hi-lo);let q=lo+r*(hi-lo);let v=sign*g(p);let w=sign*g(q);for(let _$2=0,z$3=80;_$2<z$3;_$2++){if(v<0||w<0||hi-lo<=1e-14*mx(M.abs(lo),M.abs(hi))){break;}if(v<=w||isNaN(w)){hi=q;q=p;w=v;p=hi-r*(hi-lo);v=sign*g(p);}else{lo=p;p=q;v=w;q=lo+r*(hi-lo);w=sign*g(q);} }let [m,low]=(v<=w?[p,v]:[q,w]);if(low<0){found.push(turning(g,x[i-1],m,u[i-1]));found.push(turning(g,m,x[i+1],sign*low));}else if(kind===DIVISOR&&low<deep){let d=1e-12*mx(M.abs(x[i-1]),M.abs(x[i+1]));if(low>0&&mx((sign*g(m-d)),sign*g(m+d))<8*low){found.push(m);} } }return found;}
 function meeting(x,u,i,j){let s=(u[i+1]-u[i])/(x[i+1]-x[i]);let t=(u[j+1]-u[j])/(x[j+1]-x[j]);let at=(u[j]-u[i]+s*x[i]-t*x[j])/(s-t);return u[i]+s*(at-x[i]);}
 function turning(g,from,to,a){let lo=from;let hi=to;for(let _$4=0,z$5=100;_$4<z$5;_$4++){let m=lo+(hi-lo)/2;if(m===lo||m===hi){break;}if(opposite(a,g(m))){hi=m;}else{lo=m;} }return hi;}
 function hidden(g,x,u){let found=[];for(let i=1,z$6=x.length;i<z$6;i++){let a=u[i-1];let b=u[i];if(opposite(a,b)&&mx(M.abs(a),M.abs(b))>1){found.push(turning(g,x[i-1],x[i],a));}if(i+1===x.length||!(b>=a&&b>=u[i+1])||a===u[i+1]&&a===b||!isFinite(b)){continue;}let c=u[i+1];let d=x[i]-x[i-1];let e=x[i+1]-x[i];let p=(b-a)/d;let q=(c-b)/e;let s=(p*e+q*d)/(d+e);let t=(p-q)/(d+e);let seen=mx(a,c);if(b+s*s/(4*t)-seen<=1){continue;}let r=.6180339887498949;let lo=x[i-1];let hi=x[i+1];let p$7=hi-r*(hi-lo);let q$8=lo+r*(hi-lo);let v=g(p$7);let w=g(q$8);for(let _$9=0,z$10=80;_$9<z$10;_$9++){if(hi-lo<=1e-14*mx(M.abs(lo),M.abs(hi))){break;}if(v>=w||isNaN(w)){hi=q$8;q$8=p$7;w=v;p$7=hi-r*(hi-lo);v=g(p$7);}else{lo=p$7;p$7=q$8;v=w;q$8=lo+r*(hi-lo);w=g(q$8);} }if(mx(v,w)>seen+1){found.push((v>=w?p$7:q$8));} }return found;}
@@ -2396,7 +2411,7 @@ function series_overflow(v){if(v.length===1){return true;}let large=false;for(le
 function series(f,lo){if(!isFinite(lo)){return lost(1,UNDEFINED);}let g=(k)=>f([lo+k])[0];let s=0;let c=0;let most=0;let first=0;let small=0;let from=(lo>1?lo:1);let a=[];let b=[];let next=0;for(let k=0,z$135=4096;k<z$135;k++){let x=g(k);if(!isFinite(x)){return lost(1,UNDEFINED);}let t=s+x;if(M.abs(s)>=M.abs(x)){c+=(s-t)+x;}else{c+=(x-t)+s;}s=t;let n=from+k;if(x!==0&&a.length<40){a.push([1/n,s+c,n*x]);}if(x!==0&&k>=next){b.push([1/n,s+c,n*x]);next=M.floor(1.3*k+1);}if(first===0){first=M.abs(x);}most=mx(M.abs(x),most);if(M.abs(x)<=1e-17*M.abs(s+c)){small+=1;}else{small=0;}if(small<12){continue;}let near=(i)=>M.log((M.abs(g(k-i))+M.abs(g(k-i-1))));let falls=near(0)+near(8)<2*near(4);for(let m of [1.5,2,4,10,100,1000]){let far=M.floor(m*k);for(let j=0,z$136=3;j<z$136;j++){let probe=f([lo+(far+j)]);let x$137=probe[0];if(isNaN(x$137)&&(!falls||!series_overflow(probe))||far*M.abs(x$137)>1e-12*M.abs(s+c)){return lost(1,UNSETTLED);} } }return exact(s+c,0,most,first);}let late=0;let early=0;for(let j=0,z$138=8;j<z$138;j++){let x=g(4096+j);let y=g(256+j);if(!isFinite(x)||!isFinite(y)){return lost(1,UNDEFINED);}late=mx(M.abs(x),late);early=mx(M.abs(y),early);}let turns=true;for(let i=1,z$139=a.length;i<z$139;i++){if(a[i][2]*a[i-1][2]>0){turns=false;} }if(a.length<40||b.length<12||!((turns?late<.7*early:(from+4096)*late<.97*(from+256)*early))){return lost(1,UNSETTLED);}let e=(turns?a:b);let p=beyond(e,0);let q=beyond(e,3);let v=(p[1]<q[1]?p[0]:q[0]);let gap=M.abs(p[0]-q[0]);if(!(gap<=1e-9*M.abs(v)+1e-12*first)||!(M.abs(v-s-c)<=40*(from+4096)*late+1e-9*M.abs(v))){return lost(1,UNSETTLED);}return exact(v,gap,most,first);}
 function exact(v,gap,most,first){let off=gap+EPS*most;return (off<=1e-7*M.abs(v)||off<=1e-12*first?[v,0]:lost(1,UNSETTLED));}
 function beyond(e,m){let n=e.length-m;let up=[];let down=[];for(let i=0,z$140=n;i<z$140;i++){up.push(e[i][1]/e[i][2]);down.push(1/e[i][2]);}let before=NaN;let last=NaN;let found=[NaN,(1/0)];for(let k=1,z$141=n;k<z$141;k++){for(let j=0,z$142=n-k;j<z$142;j++){let w=e[j+k][0]-e[j][0];up[j]=(up[j+1]-up[j])/w;down[j]=(down[j+1]-down[j])/w;}let v=up[n-k-1]/down[n-k-1];let d=M.abs(v-last)+M.abs(last-before);if(d<found[1]){found=[v,d];}before=last;last=v;}return found;}
-function best(f,a,b,sign,kinds){if(!isFinite(a)||!isFinite(b)||b<a){return lost(2,UNDEFINED);}let g=(x)=>{let v=f([x]);let y=sign*v[0];return (isNaN(y)?(1/0):y);};let n=256;let w=(b-a)/n;let v=[];let looks=[];let rows=[];for(let i=0,z$143=n+1;i<z$143;i++){let x=(i===n?b:a+w*i);if(!kinds.length){v.push(g(x));}else{let row=f([x]);let y=sign*row[0];v.push((isNaN(y)?(1/0):y));looks.push(x);rows.push(row);} }let spike=narrowest(f,looks,rows,sign,kinds);while(ragged(g,a,w,v,.006)){if(n>=32768){if(ragged(g,a,w,v,.02)){return lost(2,UNSETTLED);}break;}let u=[];for(let i=0,z$144=n;i<z$144;i++){u.push(v[i]);u.push(g(a+w*(i+.5)));}u.push(v[n]);v=u;n*=2;w/=2;}let order=[];for(let i=0,z$145=n+1;i<z$145;i++){if(v[i]<(1/0)&&(i===0||v[i]<=v[i-1])&&(i===n||v[i]<=v[i+1])){let y=v[i];if(i>0&&i<n){let s=v[i+1]-v[i-1];let t=v[i-1]-2*v[i]+v[i+1];if(t>0&&t<(1/0)){y-=s*s/(8*t);} }order.push([y,i]);} }if(!order.length){return lost(2,UNDEFINED);}order.sort((p,q)=>(Tc(p[0],q[0])||Tc(p[1],q[1])));let x=a+w*order[0][1];let y=v[order[0][1]];if(order[0][1]===n){x=b;}for(let o of order){if(v[o[1]]<y){x=(o[1]===n?b:a+w*o[1]);y=v[o[1]];} }if(y===-(1/0)){return lost(2,UNDEFINED);}for(let k=0,z$146=((order.length<6?order.length:6));k<z$146;k++){let i=order[k][1];let lo=(i===0?a:a+w*(i-1));let hi=(i===n?b:a+w*(i+1));if(hi>b){hi=b;}let r=.6180339887498949;let p=hi-r*(hi-lo);let q=lo+r*(hi-lo);let u=g(p);let z=g(q);for(let _$147=0,z$148=70;_$147<z$148;_$147++){if(hi-lo<=1e-9*(1e-3*(b-a)+mx(M.abs(lo),M.abs(hi)))){break;}if(u<=z){hi=q;q=p;z=u;p=hi-r*(hi-lo);u=g(p);}else{lo=p;p=q;u=z;q=lo+r*(hi-lo);z=g(q);} }let [m,l]=(u<=z?[p,u]:[q,z]);if(l<y){x=m;y=l;} }if(x>a&&x<b){let p=summit(g,x,.02*mn(mn(w,x-a),b-x));if(p>a&&p<b){let z=g(p);if(z<=y+4*EPS*M.abs(y)){x=p;y=z;} } }if(spike[1]<y-4*EPS*M.abs(y)){return [spike[0],sign*spike[1],0];}return [x,sign*y,0];}
+function best(f,a,b,sign,kinds){if(!isFinite(a)||!isFinite(b)||b<a){return lost(2,UNDEFINED);}let g=(x)=>{let v=f([x]);let y=sign*v[0];return (isNaN(y)?(1/0):y);};let n=256;let w=(b-a)/n;let v=[];let looks=[];let rows=[];for(let i=0,z$143=n+1;i<z$143;i++){let x=(i===n?b:a+w*i);if(!kinds.length){v.push(g(x));}else{let row=f([x]);let y=sign*row[0];v.push((isNaN(y)?(1/0):y));looks.push(x);rows.push(row);if(i===0||i+1===n){let d=M.sqrt(EPS)*w+2*EPS*mx(M.abs(a),M.abs(b));let z=(i===0?a+d:b-d);let next=(i===0?a+w:b);if(x<z&&z<next){looks.push(z);rows.push(f([z]));} } } }let spike=narrowest(f,looks,rows,sign,kinds);while(ragged(g,a,w,v,.006)){if(n>=32768){if(ragged(g,a,w,v,.02)){return lost(2,UNSETTLED);}break;}let u=[];for(let i=0,z$144=n;i<z$144;i++){u.push(v[i]);u.push(g(a+w*(i+.5)));}u.push(v[n]);v=u;n*=2;w/=2;}let order=[];for(let i=0,z$145=n+1;i<z$145;i++){if(v[i]<(1/0)&&(i===0||v[i]<=v[i-1])&&(i===n||v[i]<=v[i+1])){let y=v[i];if(i>0&&i<n){let s=v[i+1]-v[i-1];let t=v[i-1]-2*v[i]+v[i+1];if(t>0&&t<(1/0)){y-=s*s/(8*t);} }order.push([y,i]);} }if(!order.length){return lost(2,UNDEFINED);}order.sort((p,q)=>(Tc(p[0],q[0])||Tc(p[1],q[1])));let x=a+w*order[0][1];let y=v[order[0][1]];if(order[0][1]===n){x=b;}for(let o of order){if(v[o[1]]<y){x=(o[1]===n?b:a+w*o[1]);y=v[o[1]];} }if(y===-(1/0)){return lost(2,UNDEFINED);}for(let k=0,z$146=((order.length<6?order.length:6));k<z$146;k++){let i=order[k][1];let lo=(i===0?a:a+w*(i-1));let hi=(i===n?b:a+w*(i+1));if(hi>b){hi=b;}let r=.6180339887498949;let p=hi-r*(hi-lo);let q=lo+r*(hi-lo);let u=g(p);let z=g(q);for(let _$147=0,z$148=70;_$147<z$148;_$147++){if(hi-lo<=1e-9*(1e-3*(b-a)+mx(M.abs(lo),M.abs(hi)))){break;}if(u<z||u===z&&i!==n){hi=q;q=p;z=u;p=hi-r*(hi-lo);u=g(p);}else{lo=p;p=q;u=z;q=lo+r*(hi-lo);z=g(q);} }let [m,l]=(u<=z?[p,u]:[q,z]);if(l<y){x=m;y=l;} }if(x>a&&x<b){let p=summit(g,x,.02*mn(mn(w,x-a),b-x));if(p>a&&p<b){let z=g(p);if(z<=y+4*EPS*M.abs(y)){x=p;y=z;} } }if(spike[1]<y-4*EPS*M.abs(y)){return [spike[0],sign*spike[1],0];}return [x,sign*y,0];}
 function narrowest(f,looks,rows,sign,kinds){let x=0;let y=(1/0);let places=[];for(let k=0,z$149=kinds.length;k<z$149;k++){let u=[];for(let r of rows){u.push(r[k+1]);}for(let c of sought((kinds[k]|0),(x$150)=>f([x$150])[k+1],looks,u)){places.push(c);} }if(!places.length){return [x,y];}places.sort((p,q)=>Tc(p,q));let all=Cl(places);for(let i=1,z$151=places.length;i<z$151;i++){all.push(places[i-1]+(places[i]-places[i-1])/2);}let a=looks[0];let b=looks[looks.length-1];let g=(x$152)=>{let v=sign*f([x$152])[0];return (isNaN(v)?(1/0):v);};for(let c of all){let p=c;let v=g(c);let h=(b-a)/1024;for(let _$153=0,z$154=80;_$153<z$154;_$153++){if(h<=EPS*M.abs(p)){break;}let l=mx(a,p-h);let r=mn(b,p+h);let s=g(l);let t=g(r);if(s<v&&s<=t){p=l;v=s;}else if(t<v){p=r;v=t;}else{h/=4;} }if(v<y){x=p;y=v;} }return [x,y];}
 function ragged(g,a,w,v,most){let n=v.length-1;let lo=(1/0);let hi=-(1/0);for(let i=0,z$155=n+1;i<z$155;i++){if(isFinite(v[i])){lo=mn(lo,v[i]);hi=mx(hi,v[i]);} }if(!(hi>lo)){return false;}let off=[];for(let j=0,z$156=48;j<z$156;j++){let s=.6180339887498949*(j+.5);let t=.41421356237309515*(j+.5);let i=(M.floor(((s-M.floor(s))*n))|0);let r=t-M.floor(t);if(i<n&&isFinite(v[i])&&isFinite(v[i+1])){let y=g(a+w*(i+r));if(isFinite(y)){off.push(M.abs((y-v[i]-r*(v[i+1]-v[i]))));} } }if(off.length<8){return false;}off.sort((p,q)=>Tc(p,q));let sum=0;for(let j=0,z$157=off.length-2;j<z$157;j++){sum+=off[j];}return sum>most*(hi-lo)*off.length;}
 function summit(g,x,h){if(!(h>0)){return x;}let x$158=x;for(let _$159=0,z$160=3;_$159<z$160;_$159++){let a=g(x$158-2*h);let b=g(x$158-h);let c=g(x$158+h);let d=g(x$158+2*h);let m=g(x$158);let s=(a-8*b+8*c-d)/(12*h);let t=(16*(b+c)-30*m-a-d)/(12*h*h);let z=s/t;if(!(t>0)||!(M.abs(z)<h)){return x$158;}x$158-=z;}return x$158;}
@@ -5000,7 +5015,10 @@ paced(my,build);
 if(window.ResizeObserver)
 new ResizeObserver(function(){
 if(box.clientWidth&&M.abs(box.clientWidth-W)>1)
+requestAnimationFrame(function(){
+if(box.clientWidth&&M.abs(box.clientWidth-W)>1)
 paced(my,build,true);
+});
 }).observe(box);
 F.push(my);
 watch(el,my,auto);
