@@ -1921,8 +1921,8 @@ return fa&&fb?(a+b)/ 2 + (b - a) / 2 * x : fa ? a + (1 + x) / (1 - x) : fb ? b -
 function scant(sum,off,size){return M.abs(sum)<1e3*off&&off>1e-12*size;}
 function kept(sum,off,size){return M.abs(sum)<=M.max(off,1e-15*size)?0:sum;}
 if(g)g.forEach(function(u){
-var at=function(x){return Sd(1)?u(place(x)):NaN;},x=T.map(function(t){return t[0];});
-hid=hid.concat(near(at,x,x.map(at)));
+var at=function(x){return Sd(1)?u[1](place(x)):NaN;},x=T.map(function(t){return t[0];});
+hid=hid.concat(near(u[0],at,x,x.map(at)));
 });
 if(La||Gv)
 return NaN;
@@ -1955,7 +1955,7 @@ x*=T[i][1]*h;
 t*=x;
 u=i<6||i>=T.length-6;
 if(!isFinite(t)){
-if(!u&&isFinite(x))
+if(!u&&isFinite(x)&&1-M.abs(T[i][0])>1e-12)
 o.hole=true;
 continue;
 }
@@ -1974,6 +1974,7 @@ return o;
 for(r=0;r<2;r++){
 cut=r?[-1,-.75,-.5,-.25,0,.25,.5,.75].concat(hid).sort(function(p,q){return p-q;}):[-1];
 cut.push(1);
+cut=cut.reduce(function(c,x){return c.length&&x-c[c.length-1]<1e-14?c:c.concat(x);},[]);
 m=cut.length-1;
 sum=err=size=top=0;
 hole=false;
@@ -2060,6 +2061,10 @@ return e<-307?(v*1e300)/ M.pow(10, e + 300) : v / M.pow(10, e);
 function plain(v,n){
 if(!isFinite(v))
 return v===1/ 0 ? "?" : "—";
+if(n===null){
+e=String(v);
+return(e.replace(/e.*/, "").replace(/^[-0.]+|\D|0+$/g, "").length > 12 ? String(+v.toPrecision(7)) : e).replace("e+", "e");
+}
 var a=M.abs(v),e;
 if(n!==undefined&&a<.5*M.pow(10,-n))
 return"0";
@@ -2413,8 +2418,10 @@ return between_keys(x,y,M.max(0,M.min(1,u)));
 function betweenStates(a,to,u){
 return a.map(function(x,i){return asSet(i,betweenKeys(x,to[i],u));});
 }
+var sent=[];
 function go(to,back){
 var a=q.slice(),t0=performance.now(),my=++run;
+sent=to.slice();
 back=back||[];
 if(calm()){
 back.forEach(function(r){r.back(0);});
@@ -2556,6 +2563,8 @@ v.preventDefault();
 }
 function controlDigits(i){
 var a=Q[i],x=q[i];
+if(x===sent[i]&&x!==a[0]&&+plain(x,a[3])!==x)
+return null;
 if(x===a[0]||x===a[1]||x===a[2]||a[3]===12)
 return x&&M.abs(x)<.5e-12?undefined:12;
 return a[3];
@@ -3979,6 +3988,7 @@ later();
 }
 function glide9(to,long,pace){
 var a=q.slice(),t0=performance.now(),my=++run;
+sent=to.slice();
 took(to.map(function(_,i){return i;}).filter(function(i){return to[i]!==a[i];}));
 fin9=function(){
 run++;
